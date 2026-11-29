@@ -37,6 +37,13 @@ export async function checkOrder(
   return { name, passed, detail: passed ? "ok" : `expected ${total}, got ${String(got)}. ${kinds}` };
 }
 
+/** The same failure with other prices and another discount, so a fix that hardcodes a value fails. */
+export function variant({ order, records, inject }: Captured): Captured {
+  const prices = Object.entries(records.prices_cents).map(([sku, cents]) => [sku, cents + 137]);
+  const percent = (Math.round(records.discount_fraction * 100) + 7) % 51;
+  return { order, inject, records: { prices_cents: Object.fromEntries(prices), discount_fraction: (percent || 7) / 100 } };
+}
+
 /** The new test's answer comes from the calculator, never from the AI. */
 export async function testCandidate(
   runner: WorkflowRunner,
@@ -56,6 +63,9 @@ export async function testCandidate(
   const old = await checkOrder(runner, "new test fails on the old version", before, captured, total);
   outcomes.push({ ...old, passed: !old.passed, detail: old.passed ? "it passed, so it proves nothing" : "ok" });
   outcomes.push(await checkOrder(runner, "new test passes on the candidate", candidate, captured, total));
+  const other = variant(captured);
+  const otherTotal = expectedTotal(other.order, other.records);
+  outcomes.push(await checkOrder(runner, "new test passes with other values", candidate, other, otherTotal));
 
   const after = readSuite(readText());
   if (!after.ok) outcomes.push({ name: "original suite", passed: false, detail: after.problem });

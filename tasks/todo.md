@@ -11,12 +11,12 @@
 - [x] 4. Detector, gate, breaker, policy. Check: each rule has a test that fails when it is removed
 - [x] 5. Patch schema, expression parser, allowlist, hashes. Check: hostile patches rejected
 - [x] 6. AI call and candidate test runner. Check: planted instructions and edited suite rejected
-- [ ] 7. Engine: incidents, approval, rollback, with fake runner. Check: stale approval refused
-- [ ] 8. Scorer. Check: missing, edited and forged recordings fail
+- [x] 7. Engine: incidents, approval, rollback, with fake runner. Check: stale approval refused
+- [x] 8. Scorer. Check: missing, edited and forged recordings fail
 - [ ] 9. UI and replay player. Check: browser tests, 375px, no console errors
 
 ## With n8n
-- [ ] 10. n8n client, workflow definition, preflight, cleanup. Check: foreign IDs refused
+- [ ] 10. Deploy `print()` output, never the raw text, and URL-encode the sku. n8n runner must return evidence, never throw, when n8n is unreachable. n8n client, workflow definition, preflight, cleanup. Check: foreign IDs refused
 - [ ] 11. Live integration tests for all six failures
 - [ ] 12. Dev score, freeze, holdout score once
 - [ ] 13. Real recordings in the replay, live browser pass

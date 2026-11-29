@@ -69,6 +69,7 @@ describe("candidate tests", () => {
     ["drops the old response shape", 2, { "price.unit_cents": "$json.data.unit_cents" }],
     ["always divides by 100", 4, { "discount.fraction": "$json.value / 100" }],
     ["fits the total to one order", 4, { "total.unrounded_cents": "106422" }],
+    ["hardcodes this discount", 4, { "discount.fraction": "$json.unit === 'percent' ? 0.1 : $json.value" }],
     ["does nothing useful", 3, { "price.path": "/price/v3" }],
   ];
   test.each(wrong)("rejects a fix that %s", async (_, n, change) => {

@@ -13,7 +13,7 @@ function setup(inject: Inject | null = null) {
   const shop = new Shop(records, inject);
   const breaker = new Breaker();
   const gate = new Gate(shop, order, breaker);
-  const good = (service: "stock" | "invoice") => expectedWrite(service, order, shop);
+  const good = (service: "stock" | "invoice") => expectedWrite(service, order, records);
   return { shop, breaker, gate, good };
 }
 
@@ -26,6 +26,7 @@ const healthy: Evidence = {
     service,
     order_id: "MF-1",
     outcome: "saved" as const,
+    body: {},
     differences: [],
     breakerOpen: false,
   })),

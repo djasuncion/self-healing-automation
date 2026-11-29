@@ -4,6 +4,7 @@ import type { Order, WriteService } from "../shop/types.ts";
 export type WriteAttempt = {
   service: WriteService;
   order_id: string | null;
+  body: unknown;
   outcome: "saved" | "held" | "refused" | "unknown";
   differences: string[];
   breakerOpen: boolean;

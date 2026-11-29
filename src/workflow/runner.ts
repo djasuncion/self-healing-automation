@@ -5,7 +5,8 @@ import type { Fields } from "../repair/fields.ts";
 import { sendOrder, Shop, type Reply } from "../shop/services.ts";
 import type { Inject, Order, ShopRecords } from "../shop/types.ts";
 
-export type Setup = { order: Order; records: ShopRecords; inject: Inject | null; fields: Fields; breaker: Breaker };
+/** Pass `shop` to keep one store across runs, as the live copy does. */
+export type Setup = { order: Order; records: ShopRecords; inject: Inject | null; fields: Fields; breaker: Breaker; shop?: Shop };
 export type RunResult = { evidence: Evidence; shop: Shop };
 export type WorkflowRunner = { readonly name: "n8n" | "fake"; run(setup: Setup): Promise<RunResult> };
 
@@ -31,8 +32,8 @@ function numberOf(node: string, name: string, value: unknown): number {
 /** Evaluates the same editable fields without n8n. For tests only: its results are never scored or replayed. */
 export const fakeRunner: WorkflowRunner = {
   name: "fake",
-  async run({ order, records, inject, fields, breaker }) {
-    const shop = new Shop(records, inject);
+  async run({ order, records, inject, fields, breaker, shop = new Shop(records, inject) }) {
+    const logStart = shop.log.length;
     const gate = new Gate(shop, order, breaker);
     const message = sendOrder(order, inject);
 
@@ -71,6 +72,6 @@ export const fakeRunner: WorkflowRunner = {
       if (!(error instanceof StepFailed)) throw error;
       execution = { status: "error", node: error.node, message: error.message };
     }
-    return { shop, evidence: structuredClone({ order, message, execution, responses: shop.log, writes: gate.attempts }) };
+    return { shop, evidence: structuredClone({ order, message, execution, responses: shop.log.slice(logStart), writes: gate.attempts }) };
   },
 };
