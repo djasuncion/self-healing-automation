@@ -29,6 +29,13 @@ export function TicketView({ ticket }: { ticket: Ticket }) {
         </p>
       </header>
 
+      {ticket.unconfirmed && (
+        <section className="refusal">
+          <h2>Not confirmed yet</h2>
+          <p>The live copy is not confirmed. It may hold the repair. New orders stay on hold.</p>
+        </section>
+      )}
+
       <section>
         <h2>Symptom</h2>
         <ul>
@@ -62,7 +69,7 @@ export function TicketView({ ticket }: { ticket: Ticket }) {
         <section className="refusal">
           <h2>{ticket.refusedBy ? `Refused by ${REFUSERS[ticket.refusedBy]}` : "Why this stopped"}</h2>
           <p>{ticket.reason}</p>
-          {!ticket.interrupted && <p>This repair did not go live.</p>}
+          {!ticket.interrupted && <p>No repair went live from this ticket.</p>}
         </section>
       )}
 

@@ -20,6 +20,7 @@ export type Ticket = {
   liveHash: string;
   wouldHave: string;
   interrupted: boolean;
+  unconfirmed: boolean;
 };
 
 export type Moment = { ticket: Ticket; held: string[] };
@@ -116,6 +117,7 @@ export function toTicket(i: Incident): Ticket {
         ? (REASONS[i.reason] ?? i.reason)
         : null,
     interrupted: i.interrupted === true,
+    unconfirmed: i.status === "deploying",
     changes: i.changes,
     tests: (last?.result?.outcomes ?? []).map(({ name, passed }) => ({ name, passed })),
     candidateHash: i.candidateHash,

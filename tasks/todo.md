@@ -21,4 +21,3 @@
 - [ ] 12. Dev score, freeze, holdout score once
 - [ ] 13. Real recordings in the replay, live browser pass. The browser test that expects an empty shipped list must then check the recorded runs instead (log it in DECISIONS)
 - [ ] 14. After scoring: update REPORT, README, CHANGELOG with the results
-- [ ] UI minors from review: warn when a restore or rollback is unconfirmed; show an error if replays.json fails to load; announce stamp changes and manage focus in the live view; word "did not go live" correctly when no repair was proposed.

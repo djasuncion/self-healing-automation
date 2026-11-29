@@ -104,18 +104,34 @@ function ReplayBench({ replays }: { replays: Replay[] }) {
 
 type LiveFailure = { label: string; order: unknown };
 
+const fetchState = async () => (await (await fetch(`${ENGINE}/api/state`)).json()) as State;
+
 function LiveBench({ token }: { token: string }) {
   const [state, setState] = useState<State | null>(null);
   const [failures, setFailures] = useState<LiveFailure[]>([]);
   const [message, setMessage] = useState("");
   const [working, setWorking] = useState(false);
+  const actions = useRef<HTMLDivElement>(null);
+  const aside = useRef<HTMLParagraphElement>(null);
+  /** The uid of the incident whose rollback was not confirmed. */
+  const [unconfirmed, setUnconfirmed] = useState<string | null>(null);
+  const [settled, setSettled] = useState(0);
+  const stamp = state?.incident ? toTicket(state.incident).stamp : null;
+  // Runs once per ticket action, after the new state is in. It never takes focus from somewhere else,
+  // and never lands on the approval button, where a stray key press would deploy.
+  useEffect(() => {
+    if (settled === 0) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && !actions.current?.contains(active)) return;
+    const next = actions.current?.querySelector<HTMLButtonElement>("button:not([data-approve])");
+    (next ?? aside.current)?.focus();
+  }, [settled]);
 
   useEffect(() => {
     let stopped = false;
     const load = async () => {
       try {
-        const reply = await fetch(`${ENGINE}/api/state`);
-        const next = (await reply.json()) as State;
+        const next = await fetchState();
         if (!stopped) {
           setState(next);
           setMessage((m) => (m === DOWN ? "" : m));
@@ -146,12 +162,18 @@ function LiveBench({ token }: { token: string }) {
       });
       const outcome = (await reply.json()) as { ok: boolean; problem?: string };
       setMessage(outcome.ok ? "" : `Not done: ${outcome.problem ?? "unknown problem"}`);
+      if (path === "/api/rollback") setUnconfirmed(outcome.ok ? null : (state?.incident?.uid ?? null));
       return outcome.ok;
     } catch {
       setMessage("The engine did not answer.");
+      if (path === "/api/rollback") setUnconfirmed(state?.incident?.uid ?? null);
       return false;
     } finally {
+      const ticketAction = ["/api/approve", "/api/reject", "/api/rollback", "/api/resolve"].includes(path);
+      // The settled state is loaded first, so nothing acts on a state that is about to change.
+      if (ticketAction) await fetchState().then(setState).catch(() => undefined);
       setWorking(false);
+      if (ticketAction) setSettled((n) => n + 1);
     }
   };
 
@@ -175,10 +197,19 @@ function LiveBench({ token }: { token: string }) {
       <p role="status" className="message">
         {message}
       </p>
-      <div className="actions">
+      <p role="status" className="sr-only">
+        {stamp ? `Ticket stamp: ${stamp}` : state ? "No open ticket" : ""}
+      </p>
+      {/* Shown only while that incident could still be holding the repair. */}
+      {unconfirmed !== null && incident?.uid === unconfirmed && (incident.status === "approved" || incident.status === "deploying") && (
+        <p role="alert" className="replay-label">
+          Rollback not confirmed. The live copy may still hold the repair.
+        </p>
+      )}
+      <div className="actions" ref={actions}>
         {incident?.status === "tested" && (
           <>
-            <button disabled={working} onClick={() => void post("/api/approve", { candidateHash: incident.candidateHash, liveHash: incident.liveHash })}>
+            <button data-approve disabled={working} onClick={() => void post("/api/approve", { candidateHash: incident.candidateHash, liveHash: incident.liveHash })}>
               Approve and go live
             </button>
             <button className="plain" disabled={working} onClick={() => void post("/api/reject", {})}>
@@ -197,7 +228,11 @@ function LiveBench({ token }: { token: string }) {
           </button>
         )}
       </div>
-      {ticket && state ? <Bench ticket={ticket} held={heldIds(state)} /> : <p className="empty">The workflow is healthy.</p>}
+      {ticket && state ? <Bench ticket={ticket} held={heldIds(state)} /> : (
+        <p className="empty" ref={aside} tabIndex={-1}>
+          The workflow is healthy.
+        </p>
+      )}
     </>
   );
 }
@@ -205,6 +240,7 @@ function LiveBench({ token }: { token: string }) {
 export function App() {
   const [replays, setReplays] = useState<Replay[] | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const given = new URLSearchParams(window.location.hash.slice(1)).get("token");
@@ -214,11 +250,12 @@ export function App() {
       return;
     }
     fetch("/replays.json")
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("not found"))))
       .then(setReplays)
-      .catch(() => setReplays(null));
+      .catch(() => setFailed(true));
   }, []);
 
   if (token) return <LiveBench token={token} />;
+  if (failed) return <p className="empty">The recorded runs could not be loaded. Reload the page to try again.</p>;
   return replays ? <ReplayBench replays={replays} /> : <p className="empty">Loading</p>;
 }

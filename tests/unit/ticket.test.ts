@@ -28,6 +28,7 @@ test("a cut-off run presents nothing as observed", () => {
 });
 
 test("a deploy in progress is not shown as open", () => {
+  expect(toTicket({ ...cut, status: "deploying" }).unconfirmed).toBe(true);
   expect(toTicket({ ...cut, status: "deploying" }).stamp).toBe("Deploying");
 });
 
