@@ -8,12 +8,12 @@ The idea: an invented shop's order workflow is broken on purpose. Plain code det
 
 ## Scores (command, date, output)
 
-2026-11-29, on the code of commit `d0d5a4e` on branch `fix/n8n-missing-values` (later commits on that branch change only documents):
+2026-11-29, on the code of commit `1f8a4c1` on branch `fix/n8n-missing-values` (later commits on that branch change only documents):
 
 | Command | Result |
 |---|---|
 | `npm run verify` | exit 0: lint, typecheck, unit tests, static build, 28 browser tests |
-| `npx vitest run` | 361 unit tests passed |
+| `npx vitest run` | 363 unit tests passed |
 | `npm run score` | exit 0, output `dev: not scored yet` and `holdout: not scored yet` |
 
 `score` exits 0 before the first recording, as the spec says. **That is not a pass.** No pass mark has been measured.
@@ -36,7 +36,7 @@ The n8n client, workflow definition and runner are tested with a fake API and re
 
 The relay then became `npm run relay`, which fixed two faults: it could forward a write after n8n had given up on it, and one broken reply could block every later request. So the figures above are for the old script.
 
-**This session, 2026-11-29, commit `d0d5a4e`:** a temporary script (not in the repo) sent 6,000 requests from inside the n8n container through the new relay to a stand-in server on this computer, pausing 7 seconds after every 500. Output: `{"ok":6000,"bad":0,"slow":0}` and `{"received":6000,"duplicates":0}`. This tests the connection only, not the workflow.
+**This session, 2026-11-29, commit `1f8a4c1`:** a temporary script (not in the repo) sent 6,000 requests from inside the n8n container through the new relay to a stand-in server on this computer, pausing 7 seconds after every 500. Output: `{"ok":6000,"bad":0,"slow":0}` and `{"received":6000,"duplicates":0}`. This tests the connection only, not the workflow.
 
 Rules were removed one at a time to confirm that a test then fails. On 2026-11-29 this was done for 33 rules in the gate, detector, policy, patch limits and expression parser: 32 made a test fail. The one that did not (unknown names in expressions) now has tests, and a rerun failed all 33. Selected approval, server and scorer rules were checked the same way. The scripts were temporary and are not in the repo, and the list of rules was chosen by the builder.
 
