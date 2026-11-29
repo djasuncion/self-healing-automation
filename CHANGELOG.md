@@ -8,3 +8,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Project folders, rules and brief.
 - Draft V1 spec in `docs/SPEC.md`.
 - Project foundation: checks, static build and score command.
+- Mock shop, order calculator, six failure injections and dev cases.

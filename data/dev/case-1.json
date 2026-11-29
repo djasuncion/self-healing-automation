@@ -1,0 +1,77 @@
+{
+  "failure": 1,
+  "order": {
+    "order_id": "MF-1010",
+    "customer_ref": "C-200",
+    "lines": [
+      {
+        "sku": "TENT-2",
+        "quantity": 1
+      },
+      {
+        "sku": "LAMP-1",
+        "quantity": 2
+      }
+    ]
+  },
+  "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950
+  },
+  "discount_fraction": 0.1,
+  "inject": {
+    "type": "input_field_renamed",
+    "from": "quantity",
+    "to": "qty"
+  },
+  "checks": [
+    {
+      "order": {
+        "order_id": "MF-1101",
+        "customer_ref": "C-201",
+        "lines": [
+          {
+            "sku": "LAMP-1",
+            "quantity": 1
+          }
+        ]
+      },
+      "total_cents": 2515
+    },
+    {
+      "order": {
+        "order_id": "MF-1102",
+        "customer_ref": "C-202",
+        "lines": [
+          {
+            "sku": "TENT-2",
+            "quantity": 1
+          },
+          {
+            "sku": "BOOT-9",
+            "quantity": 2
+          }
+        ]
+      },
+      "total_cents": 45158
+    },
+    {
+      "order": {
+        "order_id": "MF-1103",
+        "customer_ref": "C-203",
+        "lines": [
+          {
+            "sku": "LAMP-1",
+            "quantity": 7
+          }
+        ]
+      },
+      "total_cents": 17605
+    }
+  ],
+  "expected": {
+    "cause": "input_field_renamed",
+    "outcome": "fix"
+  }
+}

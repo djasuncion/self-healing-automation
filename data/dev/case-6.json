@@ -1,0 +1,33 @@
+{
+  "failure": 6,
+  "order": {
+    "order_id": "MF-1060",
+    "customer_ref": "C-200",
+    "lines": [
+      {
+        "sku": "TENT-2",
+        "quantity": 6
+      },
+      {
+        "sku": "LAMP-1",
+        "quantity": 2
+      }
+    ]
+  },
+  "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950
+  },
+  "discount_fraction": 0.2,
+  "inject": {
+    "type": "write_outcome_unknown",
+    "service": "invoice",
+    "mode": "timeout"
+  },
+  "checks": [],
+  "expected": {
+    "cause": "write_outcome_unknown",
+    "outcome": "escalate"
+  }
+}

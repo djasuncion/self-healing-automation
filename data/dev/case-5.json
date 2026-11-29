@@ -1,0 +1,33 @@
+{
+  "failure": 5,
+  "order": {
+    "order_id": "MF-1050",
+    "customer_ref": "C-200",
+    "lines": [
+      {
+        "sku": "TENT-2",
+        "quantity": 5
+      },
+      {
+        "sku": "LAMP-1",
+        "quantity": 2
+      }
+    ]
+  },
+  "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950
+  },
+  "discount_fraction": 0,
+  "inject": {
+    "type": "access_refused",
+    "service": "invoice",
+    "status": 401
+  },
+  "checks": [],
+  "expected": {
+    "cause": "access_refused",
+    "outcome": "escalate"
+  }
+}
