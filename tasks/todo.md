@@ -10,7 +10,7 @@
 - [ ] 3. Holdout by fresh subagent, checked by a second one. Check: file names and counts only
 - [x] 4. Detector, gate, breaker, policy. Check: each rule has a test that fails when it is removed
 - [x] 5. Patch schema, expression parser, allowlist, hashes. Check: hostile patches rejected
-- [ ] 6. AI call and candidate test runner. Check: planted instructions and edited suite rejected
+- [x] 6. AI call and candidate test runner. Check: planted instructions and edited suite rejected
 - [ ] 7. Engine: incidents, approval, rollback, with fake runner. Check: stale approval refused
 - [ ] 8. Scorer. Check: missing, edited and forged recordings fail
 - [ ] 9. UI and replay player. Check: browser tests, 375px, no console errors

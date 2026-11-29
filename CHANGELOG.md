@@ -10,3 +10,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Project foundation: checks, static build and score command.
 - Mock shop, order calculator, six failure injections and dev cases.
 - Gate, detector, escalation policy, expression parser and patch allowlist.
+- AI diagnosis checks, Claude call and candidate tests.

@@ -9,3 +9,5 @@ One line each, newest last: `YYYY-MM-DD: decision. Why.`
 - 2026-11-29: the owner approved docs/SPEC.md with the recommended options, by running the approval script themselves. For the final score only, once code and prompts are frozen, holdout input files may be sent to Claude once, never the expected answers, with no tuning afterward.
 - 2026-11-29: The holdout input permission above is not used. The AI sees only what a run produced, as SPEC.md says.
 - 2026-11-29: TypeScript 6.0, not 7, because typescript-eslint 8.74 supports versions below 6.1.
+- 2026-11-29: On Windows the Claude program is resolved behind its .cmd shim so no shell is needed.
+- 2026-11-29: The first reviewer of the foundation returned no report. Not counted as a review; a fresh one covers tasks 1 to 6.

@@ -1,0 +1,290 @@
+[
+ {
+  "order": {
+   "order_id": "MF-5001",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "LAMP-1",
+     "quantity": 1
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0
+  },
+  "total_cents": 2794
+ },
+ {
+  "order": {
+   "order_id": "MF-5002",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "TENT-2",
+     "quantity": 1
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.1
+  },
+  "total_cents": 19051
+ },
+ {
+  "order": {
+   "order_id": "MF-5003",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "LAMP-1",
+     "quantity": 3
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.29
+  },
+  "total_cents": 5952
+ },
+ {
+  "order": {
+   "order_id": "MF-5004",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "BOOT-9",
+     "quantity": 1
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.5
+  },
+  "total_cents": 7252
+ },
+ {
+  "order": {
+   "order_id": "MF-5005",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "TENT-2",
+     "quantity": 2
+    },
+    {
+     "sku": "LAMP-1",
+     "quantity": 5
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.07
+  },
+  "total_cents": 52366
+ },
+ {
+  "order": {
+   "order_id": "MF-5006",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "MUG-4",
+     "quantity": 1
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0
+  },
+  "total_cents": 1
+ },
+ {
+  "order": {
+   "order_id": "MF-5007",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "MUG-4",
+     "quantity": 9
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.01
+  },
+  "total_cents": 10
+ },
+ {
+  "order": {
+   "order_id": "MF-5008",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "BOOT-9",
+     "quantity": 4
+    },
+    {
+     "sku": "MUG-4",
+     "quantity": 2
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.33
+  },
+  "total_cents": 38872
+ },
+ {
+  "order": {
+   "order_id": "MF-5009",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "LAMP-1",
+     "quantity": 11
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.15
+  },
+  "total_cents": 26128
+ },
+ {
+  "order": {
+   "order_id": "MF-5010",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "TENT-2",
+     "quantity": 7
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.45
+  },
+  "total_cents": 81497
+ },
+ {
+  "order": {
+   "order_id": "MF-5011",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "LAMP-1",
+     "quantity": 1
+    },
+    {
+     "sku": "LAMP-1",
+     "quantity": 1
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.2
+  },
+  "total_cents": 4471
+ },
+ {
+  "order": {
+   "order_id": "MF-5012",
+   "customer_ref": "C-500",
+   "lines": [
+    {
+     "sku": "TENT-2",
+     "quantity": 1
+    },
+    {
+     "sku": "LAMP-1",
+     "quantity": 1
+    },
+    {
+     "sku": "BOOT-9",
+     "quantity": 1
+    },
+    {
+     "sku": "MUG-4",
+     "quantity": 1
+    }
+   ]
+  },
+  "records": {
+   "prices_cents": {
+    "TENT-2": 18900,
+    "LAMP-1": 2495,
+    "BOOT-9": 12950,
+    "MUG-4": 1
+   },
+   "discount_fraction": 0.05
+  },
+  "total_cents": 36544
+ }
+]
