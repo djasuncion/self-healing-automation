@@ -38,6 +38,12 @@ function path(fields: Fields, name: "price.path" | "discount.path"): string {
   return fields[name];
 }
 
+/**
+ * n8n turns a missing number into null and carries on with 0. NaN makes the step fail instead.
+ * The expression is passed in once, as the argument, so it is evaluated once.
+ */
+export const strictNumber = (inner: string) => `((v) => typeof v === "number" && Number.isFinite(v) ? v : NaN)(${inner})`;
+
 type Assignment = [name: string, type: "string" | "number" | "object", value: string];
 const set = (values: Assignment[]) => ({
   assignments: { assignments: values.map(([name, type, value]) => ({ id: name, name, type, value: `={{ ${value} }}` })) },
@@ -66,7 +72,7 @@ export function buildWorkflow(fields: Fields, slot: Slot, shopBase: string): Def
       3.4,
       set([
         ["sku", "string", expression(fields, "normalise.sku")],
-        ["quantity", "number", expression(fields, "normalise.quantity")],
+        ["quantity", "number", strictNumber(expression(fields, "normalise.quantity"))],
       ]),
     ],
     [
@@ -79,7 +85,7 @@ export function buildWorkflow(fields: Fields, slot: Slot, shopBase: string): Def
       "Price lines",
       "n8n-nodes-base.set",
       3.4,
-      set([["line_cents", "number", `${expression(fields, "price.unit_cents")} * $('Normalise order').item.json.quantity`]]),
+      set([["line_cents", "number", `${strictNumber(expression(fields, "price.unit_cents"))} * $('Normalise order').item.json.quantity`]]),
     ],
     [
       "Add up",
@@ -93,7 +99,7 @@ export function buildWorkflow(fields: Fields, slot: Slot, shopBase: string): Def
       "n8n-nodes-base.set",
       3.4,
       set([
-        ["discount_fraction", "number", expression(fields, "discount.fraction")],
+        ["discount_fraction", "number", strictNumber(expression(fields, "discount.fraction"))],
         ["subtotal_cents", "number", "$('Add up').first().json.sum_line_cents"],
       ]),
     ],
@@ -101,7 +107,7 @@ export function buildWorkflow(fields: Fields, slot: Slot, shopBase: string): Def
       "Calculate total",
       "n8n-nodes-base.set",
       3.4,
-      set([["total_cents", "number", `Math.floor(${expression(fields, "total.unrounded_cents")} + 0.5)`]]),
+      set([["total_cents", "number", `Math.floor(${strictNumber(expression(fields, "total.unrounded_cents"))} + 0.5)`]]),
     ],
     [
       "Reserve stock",

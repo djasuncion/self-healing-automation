@@ -3,8 +3,8 @@ import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { Breaker } from "../../src/engine/gate.ts";
 import { N8nClient, type Registry } from "../../src/n8n/client.ts";
-import { N8nRunner } from "../../src/n8n/runner.ts";
-import { buildWorkflow, hashDefinition, NAMES, type Definition, type Slot } from "../../src/n8n/workflow.ts";
+import { holdConnections, N8nRunner, RUN_TIMEOUT_MS } from "../../src/n8n/runner.ts";
+import { buildWorkflow, hashDefinition, NAMES, strictNumber, type Definition, type Slot } from "../../src/n8n/workflow.ts";
 import { originalFields, type Fields } from "../../src/repair/fields.ts";
 import type { Inject, Order } from "../../src/shop/types.ts";
 
@@ -49,6 +49,16 @@ describe("workflow definition", () => {
       edit(copy);
       expect(hashDefinition(copy)).not.toBe(hashDefinition(live));
     }
+  });
+
+  test.each<[string, number]>([["undefined", NaN], ["null", NaN], ['"2"', NaN], ["1 / 0", NaN], ["0", 0], ["-2.5", -2.5]])(
+    "a deployed number step turns %s into %d, as the fake runner would accept or fail it",
+    (inner, result) => expect(new Function(`return ${strictNumber(inner)}`)()).toBe(result),
+  );
+
+  test("every number the workflow reads is strict", () => {
+    const text = JSON.stringify(live);
+    expect(text.split("Number.isFinite(v) ? v : NaN").length - 1).toBe(4);
   });
 
   test("only the printed expression is deployed, and the item code is encoded", () => {
@@ -204,6 +214,13 @@ describe("runner and shop over real HTTP", () => {
     const { evidence } = await run();
     expect(seen).toEqual([404, 403, 403]);
     expect(evidence.responses).toEqual([]);
+  });
+
+  test("a shop server keeps idle connections far longer than a whole run", () => {
+    const held = createServer();
+    holdConnections(held);
+    expect(held.keepAliveTimeout).toBeGreaterThan(RUN_TIMEOUT_MS * 10);
+    expect(held.headersTimeout).toBeGreaterThan(held.keepAliveTimeout);
   });
 
   const fail = (code: string) => async (): Promise<Response> => {

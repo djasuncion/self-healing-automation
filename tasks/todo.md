@@ -2,7 +2,7 @@
 
 ## Blocked on owner
 - [x] Set `Status: Approved` in `docs/SPEC.md`
-- [ ] Start n8n and set `N8N_API_KEY` (needed for tasks 11 to 14)
+- [ ] Set an `N8N_API_KEY` that the demo n8n accepts (needed for tasks 11 to 14). On 2026-11-29 the one in the terminal got a 401
 
 ## Without n8n
 - [x] 1. Foundation: package.json, lockfile, `verify`, `score` ("not scored yet"). Branch from `docs/spec`. Check: CI passes
@@ -17,7 +17,7 @@
 
 ## With n8n
 - [x] 10. Code merged, preflight not run: n8n client, workflow definition, preflight, cleanup. Check: foreign IDs refused
-- [ ] 11. Run preflight, then the live integration tests (written, not run)
+- [ ] 11. Run preflight, then the live integration tests, on the current code (they ran in an earlier session, before the relay changed)
 - [ ] 12. Dev score, freeze, holdout score once
 - [ ] 13. Real recordings in the replay, live browser pass. The browser test that expects an empty shipped list must then check the recorded runs instead (log it in DECISIONS)
 - [ ] 14. After scoring: update REPORT, README, CHANGELOG with the results

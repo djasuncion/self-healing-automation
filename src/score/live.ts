@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
+import { holdConnections } from "../n8n/runner.ts";
 import { connect, jsonFile, SHOP_PORT } from "../n8n/setup.ts";
 import { askClaude, MODEL, type AskAi } from "../repair/claude.ts";
 import { originalFields } from "../repair/fields.ts";
@@ -59,6 +60,7 @@ if (!version) {
 const server = createServer((req, res) => {
   if (!runner.handleShop(req, res)) res.writeHead(404).end();
 });
+holdConnections(server);
 await new Promise<void>((done) => server.listen(SHOP_PORT, "127.0.0.1", () => done()));
 
 const suiteText = () => readFileSync("tests/original/suite.json", "utf8");
@@ -111,5 +113,6 @@ try {
   progressFile.save(null);
   console.log(`wrote ${output}\nAdd this line to RECORDED in src/score/recorded.ts:\n  ${set}: "${sha256(text)}",`);
 } finally {
+  server.closeAllConnections();
   server.close();
 }

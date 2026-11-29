@@ -1,4 +1,4 @@
-import type { IncomingMessage, ServerResponse } from "node:http";
+import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import type { LiveCopy } from "../engine/engine.ts";
 import type { Evidence } from "../engine/evidence.ts";
 import { Gate } from "../engine/gate.ts";
@@ -9,6 +9,15 @@ import type { N8nClient } from "./client.ts";
 import { buildWorkflow, hashDefinition, webhookPath, type Slot } from "./workflow.ts";
 
 export const RUN_TIMEOUT_MS = 20_000;
+
+/**
+ * Keeps n8n's connections to the shop open. Through Docker Desktop, some new connections never deliver
+ * their request, and Node's default of closing idle ones after 5 seconds also left n8n reusing dead ones.
+ */
+export function holdConnections(server: Server): void {
+  server.keepAliveTimeout = 10 * 60_000;
+  server.headersTimeout = server.keepAliveTimeout + 5_000;
+}
 
 /** Which fields each deployed hash stands for, so reading n8n back can name them. */
 export type Known = { load(): Record<string, Fields>; save(known: Record<string, Fields>): void };

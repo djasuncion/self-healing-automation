@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { appendFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { holdConnections } from "../n8n/runner.ts";
 import { connect, jsonFile, SHOP_PORT } from "../n8n/setup.ts";
 import { askClaude, childEnv } from "../repair/claude.ts";
 import { originalFields } from "../repair/fields.ts";
@@ -29,6 +30,7 @@ const engine = new Engine({
 
 const token = randomBytes(24).toString("hex");
 const server = createEngineServer(engine, token, demoFailures, (req, res) => runner.handleShop(req, res));
+holdConnections(server);
 await new Promise<void>((done) => server.listen(SHOP_PORT, "127.0.0.1", () => done()));
 if (!restored) await runner.live.write(originalFields());
 // Finishes an interrupted deploy and processes orders that were waiting.

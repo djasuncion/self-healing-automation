@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { Engine } from "../../src/engine/engine.ts";
+import { holdConnections } from "../../src/n8n/runner.ts";
 import { connect, SHOP_PORT } from "../../src/n8n/setup.ts";
 import { originalFields } from "../../src/repair/fields.ts";
 import { hashFields } from "../../src/repair/patch.ts";
@@ -14,10 +15,12 @@ let server: Server;
 
 beforeAll(async () => {
   server = createServer((req, res) => void (runner.handleShop(req, res) || res.writeHead(404).end()));
+  holdConnections(server);
   await new Promise<void>((done) => server.listen(SHOP_PORT, "127.0.0.1", () => done()));
 });
 afterAll(async () => {
   await runner.live.write(originalFields());
+  server.closeAllConnections();
   server.close();
 });
 
@@ -74,6 +77,12 @@ test("healthy orders raise nothing", async () => {
     expect(engine.state).toMatchObject({ incident: null, held: [] });
     expect(engine.state.liveWrites).toHaveLength(2);
   }
+});
+
+/** n8n's own result for each failure, as in the spec's table. Only the unit change stays green. */
+test.each([1, 2, 3, 4, 5, 6])("failure %i shows in n8n as the spec says", async (n) => {
+  const { engine } = await start(n);
+  expect(engine.state.incident?.evidence.execution.status).toBe(n === 4 ? "success" : "error");
 });
 
 describe.each([1, 2, 3, 4])("fixable failure %i", (n) => {
