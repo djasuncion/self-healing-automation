@@ -26,7 +26,7 @@ $0 beyond the existing Claude plan and PC. Nothing runs unless it is started.
 Working demo, case study (`docs/REPORT.md`) with scores and misses.
 
 ## To decide in the spec
-- Tech stack, and where the public demo is hosted (check that the host's terms allow portfolio use)
+- Tech stack, and where the public demo is hosted (check that the host's terms allow this use)
 - Pass marks for the score
 - Who creates `eval/holdout/`, so the builder does not tune on it
 - Visual style

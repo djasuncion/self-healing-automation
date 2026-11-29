@@ -8,11 +8,11 @@ The idea: an invented shop's order workflow is broken on purpose. Plain code det
 
 ## Scores (command, date, output)
 
-2026-11-29, on `main` at `10bc2d3` (the commit that adds this report also adds three expression tests):
+2026-11-29, on the code of `main` at `4f5f67e` (a branch that changed only documents):
 
 | Command | Result |
 |---|---|
-| `npm run verify` | exit 0: lint, typecheck, 341 unit tests, static build, 14 browser tests |
+| `npm run verify` | exit 0: lint, typecheck, 344 unit tests, static build, 28 browser tests |
 | `npm run score` | exit 0, output `dev: not scored yet` and `holdout: not scored yet` |
 
 `score` exits 0 before the first recording, as the spec says. **That is not a pass.** No pass mark has been measured.
@@ -75,7 +75,7 @@ None measured. No scored run has happened.
 1. **The look.** The builder checked screenshots of the page with test fixtures at desktop and 375px. No person has judged it.
 2. **Screen reader and keyboard** use on a real browser. Keyboard use of the replay is tested, and parts of the live view with a stand-in engine.
 3. **The hidden cases**, if you want an independent view: open them only after the holdout run.
-4. **Vercel:** its Hobby terms say "personal or non-commercial use". Confirm that a client-winning portfolio is allowed, then import the repo with no environment variables.
+4. **Vercel:** its Hobby terms say "personal or non-commercial use". Confirm that this project's use (personal practice, not for sale, possibly shown in a YouTube video) is allowed, then import the repo with no environment variables.
 5. **Live pass:** approve and roll back by hand. Only a person's approvals appear as approved in replays.
 
 ## Limits

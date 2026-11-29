@@ -4,7 +4,7 @@ Status: Approved
 
 ## Objective
 
-A demo in which someone breaks an online order workflow on purpose and watches it recover, or refuse and ask for a person. Audience: business owners and managers who might hire the owner to build or repair automations. They should understand it in 60 seconds without knowing n8n.
+A demo in which someone breaks an online order workflow on purpose and watches it recover, or refuse and ask for a person. Purpose: the owner's personal practice in using AI and building apps and automations with it. It is non-commercial, not for sale and may be used in a YouTube video. A viewer should understand it in 60 seconds without knowing n8n.
 
 The point to prove: **AI suggests the repair. Plain code decides whether it is safe, and a person decides whether it goes live.**
 
@@ -257,5 +257,5 @@ Publishing to Vercel is the owner's step and is not needed for the build to coun
 
 ## Open questions
 
-1. **Vercel terms (for the owner after the build, does not hold it up).** Hobby is for "personal or non-commercial use" (Vercel Terms section 4, checked 2026-11-29). A portfolio meant to win clients may count as commercial. Because the build is a static export, it can move to another host unchanged.
+1. **Vercel terms (for the owner after the build, does not hold it up).** Hobby is for "personal or non-commercial use" (Vercel Terms section 4, checked 2026-11-29). The owner still needs to check that this use fits those terms. Because the build is a static export, it can move to another host unchanged.
 2. **n8n is unverified.** It was off on 2026-11-29, so its version, API access and reachability are assumptions until preflight runs.
