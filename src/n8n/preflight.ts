@@ -3,6 +3,7 @@ import { originalFields } from "../repair/fields.ts";
 import { detect } from "../engine/detect.ts";
 import { Breaker } from "../engine/gate.ts";
 import { healthyOrders } from "../score/recording.ts";
+import { holdConnections } from "./runner.ts";
 import { connect, SHOP_PORT } from "./setup.ts";
 
 /** Writes only to the two demo workflows. Stops at the first check that fails. */
@@ -10,6 +11,7 @@ const { runner, n8nUrl } = connect();
 const server = createServer((req, res) => {
   if (!runner.handleShop(req, res)) res.writeHead(404).end();
 });
+holdConnections(server);
 await new Promise<void>((done) => server.listen(SHOP_PORT, "127.0.0.1", () => done()));
 
 let step = "n8n is reachable";
@@ -57,5 +59,6 @@ try {
   console.error(`FAILED  ${step}: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;
 } finally {
+  server.closeAllConnections();
   server.close();
 }

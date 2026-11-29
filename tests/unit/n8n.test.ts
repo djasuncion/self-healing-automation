@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { Breaker } from "../../src/engine/gate.ts";
 import { N8nClient, type Registry } from "../../src/n8n/client.ts";
-import { N8nRunner } from "../../src/n8n/runner.ts";
+import { holdConnections, N8nRunner, RUN_TIMEOUT_MS } from "../../src/n8n/runner.ts";
 import { buildWorkflow, hashDefinition, NAMES, strictNumber, type Definition, type Slot } from "../../src/n8n/workflow.ts";
 import { originalFields, type Fields } from "../../src/repair/fields.ts";
 import type { Inject, Order } from "../../src/shop/types.ts";
@@ -214,6 +214,13 @@ describe("runner and shop over real HTTP", () => {
     const { evidence } = await run();
     expect(seen).toEqual([404, 403, 403]);
     expect(evidence.responses).toEqual([]);
+  });
+
+  test("a shop server keeps idle connections far longer than a whole run", () => {
+    const held = createServer();
+    holdConnections(held);
+    expect(held.keepAliveTimeout).toBeGreaterThan(RUN_TIMEOUT_MS * 10);
+    expect(held.headersTimeout).toBeGreaterThan(held.keepAliveTimeout);
   });
 
   const fail = (code: string) => async (): Promise<Response> => {

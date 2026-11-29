@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { Engine } from "../../src/engine/engine.ts";
+import { holdConnections } from "../../src/n8n/runner.ts";
 import { connect, SHOP_PORT } from "../../src/n8n/setup.ts";
 import { originalFields } from "../../src/repair/fields.ts";
 import { hashFields } from "../../src/repair/patch.ts";
@@ -14,10 +15,12 @@ let server: Server;
 
 beforeAll(async () => {
   server = createServer((req, res) => void (runner.handleShop(req, res) || res.writeHead(404).end()));
+  holdConnections(server);
   await new Promise<void>((done) => server.listen(SHOP_PORT, "127.0.0.1", () => done()));
 });
 afterAll(async () => {
   await runner.live.write(originalFields());
+  server.closeAllConnections();
   server.close();
 });
 
