@@ -35,7 +35,11 @@ function forward(req, res) {
     const q = http.request(
       { ...upstream, path: req.url, method: req.method, headers: { ...req.headers, connection: "keep-alive" } },
       (r) => {
-        res.writeHead(r.statusCode, r.headers);
+        // These describe the shop's connection, not the relay's connection to n8n.
+        const headers = { ...r.headers };
+        delete headers.connection;
+        delete headers["keep-alive"];
+        res.writeHead(r.statusCode, headers);
         r.pipe(res);
         // A reply that breaks off must not look complete.
         r.on("aborted", () => res.destroy());
@@ -64,4 +68,7 @@ const server = http.createServer((req, res) => {
     await forward(req, res);
   });
 });
+// n8n reuses its connections, so closing idle ones early could reset a request already on its way.
+server.keepAliveTimeout = 10 * 60_000;
+server.headersTimeout = server.keepAliveTimeout + 5_000;
 server.listen(Number(process.env.RELAY_PORT ?? 4206), "0.0.0.0", () => console.log(`relay on ${server.address().port}`));

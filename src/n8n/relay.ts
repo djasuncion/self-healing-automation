@@ -16,7 +16,10 @@ function must(docker: Docker, args: string[]): string {
 /** Removes the relay only if this command created it. */
 export function relayDown(docker: Docker): "removed" | "absent" {
   const found = docker(["container", "inspect", "--format", `{{index .Config.Labels "${LABEL}"}}`, RELAY]);
-  if (!found.ok) return "absent";
+  if (!found.ok) {
+    if (/no such (container|object)/i.test(found.out)) return "absent";
+    throw new Error(`docker container inspect failed: ${found.out.trim()}`);
+  }
   if (found.out.trim() !== "yes") throw new Error(`a container named ${RELAY} exists that this command did not create`);
   must(docker, ["rm", "--force", RELAY]);
   return "removed";

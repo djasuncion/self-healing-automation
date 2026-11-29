@@ -1,5 +1,5 @@
 import { spawn, type ChildProcess } from "node:child_process";
-import { createServer, request, type Server } from "node:http";
+import { Agent, createServer, request, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { relayDown, relayUp, type Docker } from "../../src/n8n/relay.ts";
@@ -23,6 +23,7 @@ describe("relay server over real HTTP", () => {
           return void res.write("part", () => setTimeout(() => req.socket.destroy(), 20));
         }
         if (req.url === "/slow") return void setTimeout(() => res.end("slow"), 600);
+        if (req.url === "/headers") res.setHeader("keep-alive", "timeout=1");
         res.end("ok");
       });
     });
@@ -56,6 +57,17 @@ describe("relay server over real HTTP", () => {
     seen.length = 0;
     expect(await send("/stock", "two")).toBe("ok");
     expect(seen).toEqual(["POST /stock two"]);
+  });
+
+  test("keeps its own connection open and does not pass on the shop's connection headers", async () => {
+    const header = await new Promise<string | undefined>((done) => {
+      const q = request({ host: "127.0.0.1", port, path: "/headers", method: "POST", agent: new Agent({ keepAlive: true }) }, (r) => {
+        r.resume();
+        r.on("end", () => done(String(r.headers["keep-alive"])));
+      });
+      q.end();
+    });
+    expect(header).toBe("timeout=600");
   });
 
   test("a lost reply breaks the caller's connection and the request is not sent again", async () => {
@@ -132,5 +144,9 @@ describe("relay command", () => {
 
   test("removing an absent relay is not an error", () => {
     expect(relayDown(fake({}).docker)).toBe("absent");
+  });
+
+  test("does not call the relay absent when docker itself fails", () => {
+    expect(() => relayDown(() => ({ ok: false, out: "failed to connect to the docker API" }))).toThrow("failed to connect");
   });
 });
