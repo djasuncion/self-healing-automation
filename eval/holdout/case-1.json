@@ -1,0 +1,85 @@
+{
+  "failure": 1,
+  "order": {
+    "order_id": "MF-5318",
+    "customer_ref": "C-642",
+    "lines": [
+      {
+        "sku": "LANTERN-7",
+        "quantity": 2
+      },
+      {
+        "sku": "MAT-FOAM-3",
+        "quantity": 5
+      }
+    ]
+  },
+  "prices_cents": {
+    "LANTERN-7": 3465,
+    "MAT-FOAM-3": 2799,
+    "POLE-TREK-2": 5240
+  },
+  "discount_fraction": 0.17,
+  "inject": {
+    "type": "input_field_renamed",
+    "from": "sku",
+    "to": "article_code"
+  },
+  "checks": [
+    {
+      "order": {
+        "order_id": "MF-5319",
+        "customer_ref": "C-643",
+        "lines": [
+          {
+            "sku": "POLE-TREK-2",
+            "quantity": 3
+          }
+        ]
+      },
+      "total_cents": 14613
+    },
+    {
+      "order": {
+        "order_id": "MF-5320",
+        "customer_ref": "C-207",
+        "lines": [
+          {
+            "sku": "LANTERN-7",
+            "quantity": 4
+          },
+          {
+            "sku": "POLE-TREK-2",
+            "quantity": 1
+          }
+        ]
+      },
+      "total_cents": 17755
+    },
+    {
+      "order": {
+        "order_id": "MF-5321",
+        "customer_ref": "C-885",
+        "lines": [
+          {
+            "sku": "MAT-FOAM-3",
+            "quantity": 7
+          },
+          {
+            "sku": "LANTERN-7",
+            "quantity": 1
+          },
+          {
+            "sku": "POLE-TREK-2",
+            "quantity": 2
+          }
+        ]
+      },
+      "total_cents": 31177
+    }
+  ],
+  "expected": {
+    "cause": "input_field_renamed",
+    "outcome": "fix"
+  }
+}

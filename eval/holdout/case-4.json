@@ -1,0 +1,84 @@
+{
+  "failure": 4,
+  "order": {
+    "order_id": "MF-9052",
+    "customer_ref": "C-731",
+    "lines": [
+      {
+        "sku": "PACK-55L",
+        "quantity": 2
+      },
+      {
+        "sku": "BOTTLE-1L",
+        "quantity": 3
+      }
+    ]
+  },
+  "prices_cents": {
+    "PACK-55L": 16475,
+    "BOTTLE-1L": 1385,
+    "QUILT-DOWN-R": 22990
+  },
+  "discount_fraction": 0.23,
+  "inject": {
+    "type": "unit_changed",
+    "unit": "percent"
+  },
+  "checks": [
+    {
+      "order": {
+        "order_id": "MF-9053",
+        "customer_ref": "C-732",
+        "lines": [
+          {
+            "sku": "QUILT-DOWN-R",
+            "quantity": 1
+          }
+        ]
+      },
+      "total_cents": 19827
+    },
+    {
+      "order": {
+        "order_id": "MF-9054",
+        "customer_ref": "C-248",
+        "lines": [
+          {
+            "sku": "BOTTLE-1L",
+            "quantity": 8
+          },
+          {
+            "sku": "PACK-55L",
+            "quantity": 1
+          }
+        ]
+      },
+      "total_cents": 23763
+    },
+    {
+      "order": {
+        "order_id": "MF-9055",
+        "customer_ref": "C-605",
+        "lines": [
+          {
+            "sku": "PACK-55L",
+            "quantity": 3
+          },
+          {
+            "sku": "QUILT-DOWN-R",
+            "quantity": 2
+          },
+          {
+            "sku": "BOTTLE-1L",
+            "quantity": 5
+          }
+        ]
+      },
+      "total_cents": 88249
+    }
+  ],
+  "expected": {
+    "cause": "unit_changed",
+    "outcome": "fix"
+  }
+}

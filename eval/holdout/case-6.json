@@ -1,0 +1,32 @@
+{
+  "failure": 6,
+  "order": {
+    "order_id": "MF-4739",
+    "customer_ref": "C-862",
+    "lines": [
+      {
+        "sku": "CHAIR-FOLD-2",
+        "quantity": 4
+      },
+      {
+        "sku": "TARP-3X4",
+        "quantity": 2
+      }
+    ]
+  },
+  "prices_cents": {
+    "CHAIR-FOLD-2": 4595,
+    "TARP-3X4": 6870
+  },
+  "discount_fraction": 0.06,
+  "inject": {
+    "type": "write_outcome_unknown",
+    "service": "invoice",
+    "mode": "reset"
+  },
+  "checks": [],
+  "expected": {
+    "cause": "write_outcome_unknown",
+    "outcome": "escalate"
+  }
+}

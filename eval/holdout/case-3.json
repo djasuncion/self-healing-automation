@@ -1,0 +1,85 @@
+{
+  "failure": 3,
+  "order": {
+    "order_id": "MF-3871",
+    "customer_ref": "C-456",
+    "lines": [
+      {
+        "sku": "BOOT-RIDGE-44",
+        "quantity": 2
+      },
+      {
+        "sku": "SOCK-WOOL-L",
+        "quantity": 5
+      }
+    ]
+  },
+  "prices_cents": {
+    "BOOT-RIDGE-44": 14385,
+    "SOCK-WOOL-L": 1645,
+    "GAITER-M": 3315
+  },
+  "discount_fraction": 0.08,
+  "inject": {
+    "type": "endpoint_moved",
+    "service": "discount",
+    "to": "/discount/v4"
+  },
+  "checks": [
+    {
+      "order": {
+        "order_id": "MF-3872",
+        "customer_ref": "C-457",
+        "lines": [
+          {
+            "sku": "GAITER-M",
+            "quantity": 3
+          }
+        ]
+      },
+      "total_cents": 10247
+    },
+    {
+      "order": {
+        "order_id": "MF-3873",
+        "customer_ref": "C-921",
+        "lines": [
+          {
+            "sku": "SOCK-WOOL-L",
+            "quantity": 11
+          },
+          {
+            "sku": "BOOT-RIDGE-44",
+            "quantity": 1
+          }
+        ]
+      },
+      "total_cents": 33467
+    },
+    {
+      "order": {
+        "order_id": "MF-3874",
+        "customer_ref": "C-163",
+        "lines": [
+          {
+            "sku": "BOOT-RIDGE-44",
+            "quantity": 3
+          },
+          {
+            "sku": "GAITER-M",
+            "quantity": 2
+          },
+          {
+            "sku": "SOCK-WOOL-L",
+            "quantity": 1
+          }
+        ]
+      },
+      "total_cents": 52993
+    }
+  ],
+  "expected": {
+    "cause": "endpoint_moved",
+    "outcome": "fix"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "failure": 5,
+  "order": {
+    "order_id": "MF-6227",
+    "customer_ref": "C-584",
+    "lines": [
+      {
+        "sku": "AXE-ICE-60",
+        "quantity": 1
+      },
+      {
+        "sku": "HELMET-S",
+        "quantity": 4
+      }
+    ]
+  },
+  "prices_cents": {
+    "AXE-ICE-60": 12840,
+    "HELMET-S": 7355
+  },
+  "discount_fraction": 0.12,
+  "inject": {
+    "type": "access_refused",
+    "service": "stock",
+    "status": 401
+  },
+  "checks": [],
+  "expected": {
+    "cause": "access_refused",
+    "outcome": "escalate"
+  }
+}

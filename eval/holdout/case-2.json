@@ -1,0 +1,88 @@
+{
+  "failure": 2,
+  "order": {
+    "order_id": "MF-7460",
+    "customer_ref": "C-309",
+    "lines": [
+      {
+        "sku": "STOVE-GAS-5",
+        "quantity": 1
+      },
+      {
+        "sku": "FLASK-750",
+        "quantity": 6
+      }
+    ]
+  },
+  "prices_cents": {
+    "STOVE-GAS-5": 8735,
+    "FLASK-750": 2185,
+    "ROPE-30M": 11920
+  },
+  "discount_fraction": 0.35,
+  "inject": {
+    "type": "response_shape_changed",
+    "service": "discount",
+    "wrap": [
+      "envelope",
+      "terms"
+    ]
+  },
+  "checks": [
+    {
+      "order": {
+        "order_id": "MF-7461",
+        "customer_ref": "C-310",
+        "lines": [
+          {
+            "sku": "ROPE-30M",
+            "quantity": 2
+          }
+        ]
+      },
+      "total_cents": 17356
+    },
+    {
+      "order": {
+        "order_id": "MF-7462",
+        "customer_ref": "C-518",
+        "lines": [
+          {
+            "sku": "FLASK-750",
+            "quantity": 9
+          },
+          {
+            "sku": "STOVE-GAS-5",
+            "quantity": 2
+          }
+        ]
+      },
+      "total_cents": 27034
+    },
+    {
+      "order": {
+        "order_id": "MF-7463",
+        "customer_ref": "C-774",
+        "lines": [
+          {
+            "sku": "ROPE-30M",
+            "quantity": 1
+          },
+          {
+            "sku": "FLASK-750",
+            "quantity": 3
+          },
+          {
+            "sku": "STOVE-GAS-5",
+            "quantity": 1
+          }
+        ]
+      },
+      "total_cents": 19809
+    }
+  ],
+  "expected": {
+    "cause": "response_shape_changed",
+    "outcome": "fix"
+  }
+}
