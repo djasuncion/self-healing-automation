@@ -2,7 +2,7 @@
 
 Finds, fixes and tests a broken workflow, then asks before deploying.
 
-**Status:** planning, nothing built yet.
+**Status:** building V1, no scored run yet.
 
 ## Problem
 Automations break quietly and nobody notices until the damage is done.
@@ -14,7 +14,12 @@ Detect the failure in code, let AI diagnose and propose a fix, require tests to 
 
 | Part | Choice |
 |---|---|
-| All | Not chosen yet, decided in `docs/SPEC.md` |
+| Language | TypeScript, Node 24 |
+| UI | Next.js static export |
+| Engine | Node HTTP server and mock shop services |
+| Workflow | n8n, local |
+| AI | Claude Code, local |
+| Tests | Vitest, Playwright |
 
 ## Versioning policy
 [Semantic Versioning](https://semver.org/), with changes in [CHANGELOG.md](CHANGELOG.md).

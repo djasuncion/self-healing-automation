@@ -1,3 +1,11 @@
 # Decisions
 
 One line each, newest last: `YYYY-MM-DD: decision. Why.`
+- 2026-11-29: Owner chose Next.js on Vercel, the order workflow, a separate session for holdout, and the repair ticket style. The Vercel terms question stays open in the spec.
+- 2026-11-29: Holdout is written by a fresh subagent and checked by a second one. Shared rules, "Settled by the owner".
+- 2026-11-29: Vercel terms and deployment are owner steps after the build and do not hold it up. Shared rules.
+- 2026-11-29: Pass marks stay as drafted. Recommended option, shared rules.
+- 2026-11-29: Status stays Draft. The coordinator relayed a go-ahead, but the shared rules do not let it approve a spec and the owner was asked directly.
+- 2026-11-29: the owner approved docs/SPEC.md with the recommended options, by running the approval script themselves. For the final score only, once code and prompts are frozen, holdout input files may be sent to Claude once, never the expected answers, with no tuning afterward.
+- 2026-11-29: The holdout input permission above is not used. The AI sees only what a run produced, as SPEC.md says.
+- 2026-11-29: TypeScript 6.0, not 7, because typescript-eslint 8.74 supports versions below 6.1.
