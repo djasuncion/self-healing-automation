@@ -76,6 +76,12 @@ test("healthy orders raise nothing", async () => {
   }
 });
 
+/** n8n's own result for each failure, as in the spec's table. Only the unit change stays green. */
+test.each([1, 2, 3, 4, 5, 6])("failure %i shows in n8n as the spec says", async (n) => {
+  const { engine } = await start(n);
+  expect(engine.state.incident?.evidence.execution.status).toBe(n === 4 ? "success" : "error");
+});
+
 describe.each([1, 2, 3, 4])("fixable failure %i", (n) => {
   test("is tested, refuses a stale approval, goes live, writes each order once and rolls back", async () => {
     const { engine, approve } = await start(n);

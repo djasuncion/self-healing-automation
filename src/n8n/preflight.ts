@@ -48,6 +48,8 @@ try {
 
   const failed = await run({ ...originalFields(), "normalise.quantity": "$json.missing_field" });
   console.log(`    execution: ${JSON.stringify(failed.evidence.execution)}`);
+  const { execution } = failed.evidence;
+  if (execution.status !== "error" || execution.node === "unknown step") throw new Error("a missing number did not fail at a named step");
   await runner.deploy("candidate", originalFields());
   done("finished");
   console.log("preflight passed");
