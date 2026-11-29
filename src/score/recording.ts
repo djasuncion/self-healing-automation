@@ -1,4 +1,4 @@
-import { Engine, type Deps } from "../engine/engine.ts";
+import { Engine, type Deps, type LiveCopy } from "../engine/engine.ts";
 import type { Evidence } from "../engine/evidence.ts";
 import { Breaker } from "../engine/gate.ts";
 import { MODEL, type AskAi } from "../repair/claude.ts";
@@ -17,7 +17,7 @@ export type CaseRecording = {
   checks: Run[];
   liveWrites: Shop["writes"];
 };
-export type Meta = { set: SetName; runner: string; commit: string; date: string; model: string; n8n_version: string };
+export type Meta = { set: SetName; runner: string; commit: string; date: string; model: string; n8n_version: string; resumed?: number; interruptions?: string[] };
 export type Recording = { meta: Meta; cases: CaseRecording[]; healthy: Run[] };
 export type SetName = "dev" | "holdout";
 
@@ -53,7 +53,15 @@ function structuredCloneSetup(setup: Parameters<WorkflowRunner["run"]>[0]) {
   return { ...structuredClone({ order, records, inject, fields }), shop: setup.shop !== undefined };
 }
 
-export async function recordCase(runner: WorkflowRunner, ai: AskAi, suiteText: () => string, file: string, text: string, c: CaseFile): Promise<CaseRecording> {
+export async function recordCase(
+  runner: WorkflowRunner,
+  ai: AskAi,
+  suiteText: () => string,
+  file: string,
+  text: string,
+  c: CaseFile,
+  liveCopy?: LiveCopy,
+): Promise<CaseRecording> {
   const runs: Run[] = [];
   const records: ShopRecords = { prices_cents: c.prices_cents, discount_fraction: c.discount_fraction };
   let fields = originalFields();
@@ -63,7 +71,7 @@ export async function recordCase(runner: WorkflowRunner, ai: AskAi, suiteText: (
     suiteText,
     records,
     save: () => undefined,
-    live: { read: async () => ({ ...fields }), write: async (f) => void (fields = { ...f }) },
+    live: liveCopy ?? { read: async () => ({ ...fields }), write: async (f) => void (fields = { ...f }) },
   };
   const engine = new Engine(deps);
   engine.inject(c.inject);

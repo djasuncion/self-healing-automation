@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { checkDiagnosis, observed, type Diagnosis } from "../repair/diagnosis.ts";
 import type { AskAi } from "../repair/claude.ts";
 import { fieldNames, type Fields } from "../repair/fields.ts";
@@ -21,6 +22,8 @@ export type Status = "diagnosing" | "tested" | "deploying" | "needs_person" | "a
 
 export type Incident = {
   id: number;
+  /** Never repeats, unlike the ticket number, which starts again after an incident is resolved. */
+  uid: string;
   status: Status;
   evidence: Evidence;
   problems: Problem[];
@@ -181,6 +184,7 @@ export class Engine {
       this.#breaker.open();
       const incident: Incident = {
         id: (this.#incident?.id ?? 0) + 1,
+      uid: randomUUID(),
         status: "diagnosing",
         evidence,
         problems,
@@ -205,6 +209,7 @@ export class Engine {
     this.#breaker.open();
     this.#incident = {
       id: (this.#incident?.id ?? 0) + 1,
+      uid: randomUUID(),
       status: "needs_person",
       evidence: {
         order,
@@ -285,7 +290,7 @@ export class Engine {
   async #works(fields: Fields, captured: Captured): Promise<boolean> {
     const total = expectedTotal(captured.order, captured.records);
     try {
-      return (await checkOrder(this.#deps.runner, "smoke", fields, captured, total)).passed;
+      return (await checkOrder(this.#deps.runner, "smoke", fields, captured, total, true)).passed;
     } catch {
       return false;
     }

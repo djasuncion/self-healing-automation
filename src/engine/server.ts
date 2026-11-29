@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { createServer, type IncomingMessage, type Server } from "node:http";
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { sha256 } from "../repair/patch.ts";
 import type { Inject, Order } from "../shop/types.ts";
 import type { Engine, Outcome } from "./engine.ts";
@@ -32,7 +32,9 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
   }
 }
 
-export function createEngineServer(engine: Engine, token: string, failures: readonly Failure[]): Server {
+export type ShopHandler = (req: IncomingMessage, res: ServerResponse) => boolean;
+
+export function createEngineServer(engine: Engine, token: string, failures: readonly Failure[], shop?: ShopHandler): Server {
   const act = async (path: string, body: Record<string, unknown>): Promise<Outcome> => {
     switch (path) {
       case "/api/inject": {
@@ -55,6 +57,7 @@ export function createEngineServer(engine: Engine, token: string, failures: read
   };
 
   return createServer((req, res) => {
+    if (shop?.(req, res)) return;
     const send = (status: number, value: unknown) => {
       res.writeHead(status, {
         "content-type": "application/json",

@@ -158,10 +158,37 @@ describe("AI boundary", () => {
     expect(claudeProgram("one", "win32", (p) => String(p).includes("node_modules"))).toContain("claude.exe");
   });
 
+  const result = (over: object) => JSON.stringify({ type: "result", subtype: "success", is_error: false, ...over });
+
+  test.each<[string, string, number]>([
+    ["no result at all", "", 1],
+    ["a usage limit", result({ is_error: true, result: "Claude AI usage limit reached" }), 1],
+    ["an overloaded service", result({ is_error: true, result: "API Error: 529 overloaded" }), 1],
+    ["a signed-out CLI", result({ is_error: true, result: "Please log in" }), 1],
+    ["a session limit", result({ is_error: true, result: "You've hit your session limit" }), 1],
+    ["a spend limit", result({ is_error: true, result: "You've hit your monthly spend limit" }), 1],
+    ["a rejected request", result({ is_error: true, result: "API Error: Request rejected (429)" }), 1],
+    ["a request timeout", result({ is_error: true, result: "Request timed out" }), 0],
+    ["a lost connection", result({ is_error: true, result: "Connection lost mid-response" }), 1],
+    ["an error during execution", result({ subtype: "error_during_execution", is_error: true }), 1],
+    ["wording nobody has seen", result({ is_error: true, result: "Something new" }), 1],
+  ])("%s is an outage", (_, stdout, code) => expect(readReply(stdout, code)).toMatchObject({ ok: false, outage: true }));
+
+  test.each<[string, string, number]>([
+    ["exhausted answer retries", result({ subtype: "error_max_structured_output_retries", is_error: true }), 1],
+    ["too many turns", result({ subtype: "error_max_turns", is_error: true }), 1],
+    ["an unreadable answer", result({ result: "sorry" }), 0],
+    ["plain text from a clean exit", "hello", 0],
+  ])("%s counts as an attempt", (_, stdout, code) => {
+    const reply = readReply(stdout, code);
+    expect(reply.ok).toBe(false);
+    expect(reply).not.toHaveProperty("outage");
+  });
+
   test("replies are read strictly", () => {
     expect(readReply("not json")).toMatchObject({ ok: false });
-    expect(readReply(JSON.stringify({ subtype: "success", is_error: true, result: "{}" }))).toMatchObject({ ok: false });
-    expect(readReply(JSON.stringify({ subtype: "error_max_turns" }))).toMatchObject({ ok: false });
-    expect(readReply(JSON.stringify({ subtype: "success", is_error: false, structured_output: { a: 1 } }))).toEqual({ ok: true, output: { a: 1 } });
+    expect(readReply(result({ is_error: true, result: "{}" }))).toMatchObject({ ok: false });
+    expect(readReply(result({ subtype: "error_max_turns" }))).not.toHaveProperty("outage");
+    expect(readReply(result({ structured_output: { a: 1 } }))).toEqual({ ok: true, output: { a: 1 } });
   });
 });

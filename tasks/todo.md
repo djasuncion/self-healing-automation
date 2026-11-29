@@ -7,7 +7,7 @@
 ## Without n8n
 - [x] 1. Foundation: package.json, lockfile, `verify`, `score` ("not scored yet"). Branch from `docs/spec`. Check: CI passes
 - [x] 2. Shop: services, calculator, six injections, dev cases. Check: unit tests for rounding and each injection
-- [ ] 3. Holdout by fresh subagent, checked by a second one. Check: file names and counts only
+- [x] 3. Holdout written by one subagent and checked by a second (PR 8)
 - [x] 4. Detector, gate, breaker, policy. Check: each rule has a test that fails when it is removed
 - [x] 5. Patch schema, expression parser, allowlist, hashes. Check: hostile patches rejected
 - [x] 6. AI call and candidate test runner. Check: planted instructions and edited suite rejected

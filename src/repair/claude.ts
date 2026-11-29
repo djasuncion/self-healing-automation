@@ -14,19 +14,38 @@ export const CLAUDE_ARGS = [
   "--json-schema", JSON.stringify(OUTPUT_SCHEMA), "--system-prompt", SYSTEM_PROMPT,
 ];
 
-export type AiReply = { ok: true; output: unknown } | { ok: false; problem: string };
+/** `outage` marks a failure of the service itself, such as a usage limit. A poor or slow answer is not one. */
+export type AiReply = { ok: true; output: unknown } | { ok: false; problem: string; outage?: true };
 export type AskAi = (sent: string) => Promise<AiReply>;
+
+/** The only error results that are the model's own failure. Every other error is treated as an outage. */
+const MODEL_FAILURES = ["error_max_structured_output_retries", "error_max_turns"];
+
+const outage = (problem: string): AiReply => ({ ok: false, problem, outage: true });
 
 /** Keys stay out of the child process, including the n8n key. */
 export function childEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return Object.fromEntries(Object.entries(env).filter(([k]) => !/^(N8N_|ANTHROPIC_API_KEY$)/i.test(k))) as NodeJS.ProcessEnv;
 }
 
-export function readReply(stdout: string): AiReply {
+/** The result is read even after a nonzero exit, since it says what kind of failure happened. */
+export function readReply(stdout: string, code: number | null = 0): AiReply {
+  let outer: Record<string, unknown> | null = null;
   try {
-    const outer = JSON.parse(stdout) as Record<string, unknown>;
-    if (outer.is_error === true || outer.subtype !== "success") return { ok: false, problem: "Claude reported an error" };
-    if (outer.structured_output !== undefined) return { ok: true, output: outer.structured_output };
+    const value: unknown = JSON.parse(stdout);
+    if (typeof value === "object" && value !== null && (value as { type?: unknown }).type === "result") {
+      outer = value as Record<string, unknown>;
+    }
+  } catch {
+    // No result object. The exit code decides below.
+  }
+  if (!outer) return code === 0 ? { ok: false, problem: "reply was not JSON" } : outage("Claude stopped without a result");
+  if (outer.is_error === true || outer.subtype !== "success" || code !== 0) {
+    if (MODEL_FAILURES.includes(String(outer.subtype))) return { ok: false, problem: "Claude did not produce an answer" };
+    return outage("the Claude service failed");
+  }
+  if (outer.structured_output !== undefined) return { ok: true, output: outer.structured_output };
+  try {
     return { ok: true, output: JSON.parse(String(outer.result)) as unknown };
   } catch {
     return { ok: false, problem: "reply was not JSON" };
@@ -51,8 +70,10 @@ export const askClaude: AskAi = async (sent) => {
       child.stdout.setEncoding("utf8").on("data", (chunk: string) => (out += chunk));
       child.stderr.resume();
       child.stdin.on("error", () => undefined);
-      child.on("error", () => resolve({ ok: false, problem: "Claude could not be started" }));
-      child.on("close", (code) => resolve(code === 0 ? readReply(out) : { ok: false, problem: "Claude stopped or timed out" }));
+      child.on("error", () => resolve(outage("Claude could not be started")));
+      child.on("close", (code, signal) => {
+        resolve(signal ? { ok: false, problem: "Claude timed out" } : readReply(out, code));
+      });
       child.stdin.end(sent);
     });
   } finally {

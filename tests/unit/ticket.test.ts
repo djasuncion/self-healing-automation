@@ -4,6 +4,7 @@ import { toTicket } from "../../src/replay/ticket.ts";
 
 const cut: Incident = {
   id: 1,
+  uid: "u",
   status: "needs_person",
   evidence: { order: { order_id: "MF-1", customer_ref: "C-1", lines: [] }, message: {}, execution: { status: "timeout" }, responses: [], writes: [] },
   problems: [{ kind: "run_timed_out" }],

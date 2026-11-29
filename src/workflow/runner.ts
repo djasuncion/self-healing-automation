@@ -6,7 +6,7 @@ import { sendOrder, Shop, type Reply } from "../shop/services.ts";
 import type { Inject, Order, ShopRecords } from "../shop/types.ts";
 
 /** Pass `shop` to keep one store across runs, as the live copy does. */
-export type Setup = { order: Order; records: ShopRecords; inject: Inject | null; fields: Fields; breaker: Breaker; shop?: Shop };
+export type Setup = { order: Order; records: ShopRecords; inject: Inject | null; fields: Fields; breaker: Breaker; shop?: Shop; onLive?: boolean };
 export type RunResult = { evidence: Evidence; shop: Shop };
 export type WorkflowRunner = { readonly name: "n8n" | "fake"; run(setup: Setup): Promise<RunResult> };
 

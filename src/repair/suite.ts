@@ -28,8 +28,9 @@ export async function checkOrder(
   fields: Fields,
   captured: Captured,
   total: number,
+  onLive = false,
 ): Promise<TestOutcome> {
-  const { evidence } = await runner.run({ ...captured, fields, breaker: new Breaker() });
+  const { evidence } = await runner.run({ ...captured, fields, breaker: new Breaker(), onLive });
   const problems = detect(evidence, captured.records);
   const got = evidence.execution.status === "success" ? evidence.execution.total_cents : evidence.execution.status;
   const passed = problems.length === 0 && got === total;
