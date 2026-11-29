@@ -4,7 +4,7 @@ Finds, fixes and tests a broken workflow, then asks before deploying. All data i
 
 This is personal practice in using AI and building apps and automations with it. It is non-commercial and not for sale. It may be used in a YouTube video.
 
-**Status:** built up to live n8n. It has not run against n8n yet, so there is no score and no replay. See [docs/REPORT.md](docs/REPORT.md).
+**Status:** not scored yet, so there is no replay. It has run on a local n8n, but not since the latest changes. See [docs/REPORT.md](docs/REPORT.md).
 
 ## Problem
 Automations break quietly and nobody notices until the damage is done.
