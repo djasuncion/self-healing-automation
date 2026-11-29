@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "next build",
-    "verify": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "test:browser": "playwright test",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build && npm run test:browser",
     "score": "node src/score/cli.ts"
   },
   "dependencies": {

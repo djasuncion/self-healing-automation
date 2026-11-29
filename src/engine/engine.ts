@@ -33,6 +33,8 @@ export type Incident = {
   refusedBy: "policy" | "ai" | "person" | null;
   reason: EscalationReason | "engine_restarted" | "rejected" | null;
   approvedBy: "person" | "test-harness" | null;
+  /** The run was cut off. Its evidence is a placeholder, not something observed. */
+  interrupted?: true;
 };
 
 export type State = {
@@ -221,6 +223,7 @@ export class Engine {
       refusedBy: "policy",
       reason: "write_outcome_unknown",
       approvedBy: null,
+      interrupted: true,
     };
   }
 

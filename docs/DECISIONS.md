@@ -13,3 +13,4 @@ One line each, newest last: `YYYY-MM-DD: decision. Why.`
 - 2026-11-29: The first reviewer of the foundation returned no report. Not counted as a review; a fresh one covers tasks 1 to 6.
 - 2026-11-29: The code-built new test also runs with other prices and another discount. Check orders share one discount, so a hardcoded value would otherwise pass. Stricter than the spec, no mark changed.
 - 2026-11-29: Review of the engine and scorer found seven serious problems. All fixed. They ship as one pull request because the fixes span both.
+- 2026-11-29: The first foundation review and its report arrived late: approved, no serious issues. This supersedes the "returned no report" line above.

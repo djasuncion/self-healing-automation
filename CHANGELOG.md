@@ -13,3 +13,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - AI diagnosis checks, Claude call and candidate tests.
 - Engine with incidents, held orders, approval, rollback and a local-only server.
 - Scorer that recalculates every mark from raw recordings.
+- Repair ticket page and replay player.

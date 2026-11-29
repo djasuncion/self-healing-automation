@@ -1,14 +1,14 @@
 import { timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { sha256 } from "../repair/patch.ts";
-import type { Inject } from "../shop/types.ts";
+import type { Inject, Order } from "../shop/types.ts";
 import type { Engine, Outcome } from "./engine.ts";
 
 export const UI_ORIGIN = "http://localhost:4106";
 const HOSTS = ["localhost:4206", "127.0.0.1:4206"];
 const MAX_BODY = 20_000;
 
-export type Failure = { label: string; inject: Inject };
+export type Failure = { label: string; inject: Inject; order: Order };
 
 function sameToken(given: unknown, token: string): boolean {
   return typeof given === "string" && timingSafeEqual(Buffer.from(sha256(given)), Buffer.from(sha256(token)));
@@ -69,7 +69,7 @@ export function createEngineServer(engine: Engine, token: string, failures: read
       if (!HOSTS.includes(req.headers.host ?? "")) return send(403, { ok: false, problem: "host not allowed" });
       if (req.method === "OPTIONS") return send(204, {});
       if (req.method === "GET" && path === "/api/state") return send(200, engine.state);
-      if (req.method === "GET" && path === "/api/failures") return send(200, failures.map((f) => f.label));
+      if (req.method === "GET" && path === "/api/failures") return send(200, failures.map(({ label, order }) => ({ label, order })));
       if (req.method !== "POST") return send(404, { ok: false, problem: "not found" });
       if (!mayChange(req.headers, token)) return send(403, { ok: false, problem: "not allowed" });
       const body = await readJson(req);
